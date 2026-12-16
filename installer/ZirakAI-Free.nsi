@@ -1,0 +1,8 @@
+!define PRODUCT_NAME "Zirak AI Free"
+!define PRODUCT_SLUG "Free"
+!define PRODUCT_VERSION "0.1.0"
+!define PRODUCT_EXE "ZirakAI-Free.exe"
+!define EXE_PATH "dist\free\${PRODUCT_EXE}"
+!define PRODUCT_ICON "build_resources\icons\free.ico"
+!define SETUP_NAME "ZirakAI-Free-Preview-Setup.exe"
+!include "installer\common.nsh"

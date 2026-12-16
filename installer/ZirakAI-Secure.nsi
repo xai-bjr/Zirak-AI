@@ -1,0 +1,8 @@
+!define PRODUCT_NAME "Zirak AI Secure"
+!define PRODUCT_SLUG "Secure"
+!define PRODUCT_VERSION "0.1.0"
+!define PRODUCT_EXE "ZirakAI-Secure.exe"
+!define EXE_PATH "dist\secure\${PRODUCT_EXE}"
+!define PRODUCT_ICON "build_resources\icons\secure.ico"
+!define SETUP_NAME "ZirakAI-Secure-Preview-Setup.exe"
+!include "installer\common.nsh"

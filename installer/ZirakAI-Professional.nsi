@@ -1,0 +1,8 @@
+!define PRODUCT_NAME "Zirak AI Professional"
+!define PRODUCT_SLUG "Professional"
+!define PRODUCT_VERSION "2.0.0"
+!define PRODUCT_EXE "ZirakAI-Professional.exe"
+!define EXE_PATH "dist\professional\${PRODUCT_EXE}"
+!define PRODUCT_ICON "build_resources\icons\professional.ico"
+!define SETUP_NAME "ZirakAI-Professional-2.0.0-Preview-Setup.exe"
+!include "installer\common.nsh"
