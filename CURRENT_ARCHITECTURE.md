@@ -1,50 +1,52 @@
-# Current Architecture and Secure Edition Boundary
+# Current Architecture and Repository Layout
 
-**Review date:** 2026-11-08
+**Review date:** 2026-12-16
 
-## Existing consumer application
+## Repository map
 
-The current consumer app is a Python 3.11 / PySide6 desktop application in `zirak_ai/`.
-
-| Area | Current implementation |
+| Path | Responsibility |
 |---|---|
-| Desktop UI | `zirak_ai/main.py`; PySide6 chat window, conversation history, settings, tools, attachments, and knowledge-folder selection. |
-| Model access | `zirak_ai/ollama.py`; Ollama HTTP API clients. The consumer endpoint is configurable and accepts HTTP/HTTPS. |
-| Conversation persistence | `zirak_ai/storage.py`; SQLite conversation records with plaintext title/message JSON. |
-| Spreadsheet workflow | `zirak_ai/spreadsheet.py`; validates model output, previews workbook content, and saves after user approval. |
-| Hybrid public services | `zirak_ai/online_services.py`, `zirak_ai/tool_registry.py`, and `zirak_ai/service_storage.py`; explicit Brave Search/Open-Meteo calls, permission flow, validation, and separate service cache/history. |
-| File context | `zirak_ai/main.py`; bounded text/PDF/DOCX/XLSX extraction and recursive, bounded knowledge-folder scanning. |
-| Browser experiment | `zirak_ai/browser_workspace.py`; present but not connected to the consumer UI and not validated as a released feature. |
-| Dependencies | `requirements.txt`; PySide6, spreadsheet/document/PDF libraries. It does not declare the cryptographic/authentication stack planned for Secure Edition. |
+| `index.html` | Static project website, installation overview, creator story, and disclosures. |
+| `zirak_ai_free/` | Free desktop UI, local Ollama client, and plaintext SQLite chat history. |
+| `zirak_ai_secure/` | Separate early Secure UI, local authentication, encryption, network policy, and storage. |
+| `shared_core/` | Edition registry, Ollama model utilities, shared storage helpers, and first-launch creator notice. |
+| `tests/` | Unit and behavior tests for edition policies, storage, Ollama helpers, and Secure services. |
+| `installer/` | NSIS templates for per-edition Windows preview installers. |
+| `build_resources/` | Version metadata, icons, and icon-generation helper used by Windows builds. |
+| `docs/` | Installation, privacy, terms, licensing, distribution, and release documentation. |
+| `build_*.ps1` | Windows executable and installer build entry points. |
 
-The consumer app remains the only established product. Its storage and settings are not suitable as Secure Edition storage.
+Generated executables and build intermediates belong in the ignored `dist/`
+and `build/` directories. User databases belong in per-edition directories
+under `%LOCALAPPDATA%`, not in the source tree. Do not put credentials, model
+weights, or private user data in Git.
 
-## Secure Edition boundary
+## Free Edition
 
-The Secure Edition is a separate application/package and data root. It must not import or instantiate the consumer `ChatStore`, consumer settings loader, hybrid service clients, browser workspace, or unrestricted file/tool workflows. The initial Secure Edition scope is deliberately limited to:
+`free_launcher.py` starts the PySide6 UI in `zirak_ai_free/app.py`. The app
+uses the local Ollama API, supports local text/CSV context and model downloads,
+and stores conversation history as plaintext SQLite under
+`%LOCALAPPDATA%\Zirak AI Free`. A selected document excerpt and each prompt
+are sent to the configured Ollama service; the default service is local.
 
-- strict-offline behavior by default;
-- loopback-only Ollama access;
-- password authentication with role checks and session expiry;
-- encrypted local chat records with a Windows-protected data key;
-- minimal, non-content security audit events;
-- no online search, browser, file attachments, or arbitrary tool execution.
+## Secure Edition
 
-The initial Secure Edition implementation is isolated in `zirak_ai_secure/` with its own `secure_requirements.txt`. Its first slice contains DPAPI key protection (`crypto.py`), encrypted account/chat persistence and an audit hash chain (`storage.py`), Argon2id authentication and role/session checks (`auth.py`), a fixed loopback policy (`policy.py`), a direct local Ollama client (`ollama.py`), and a minimal separate UI (`main.py`). These controls are an initial implementation, not a finished security product; acceptance tests and operational limitations are tracked in the plan.
+`zirak_ai_secure/` is deliberately separate from Free. It has a fixed
+loopback-only Ollama policy, local account and role checks, AES-GCM protected
+payloads, and a Windows DPAPI-protected key. Database metadata remains visible,
+and these app-level controls are not an OS-level network isolation guarantee,
+security certification, or protection from a privileged local attacker.
 
-## Runtime and packaging facts
+## Build and release status
 
-- The inspected project environment is Python 3.11.9 with PySide6 6.12.0, openpyxl 3.1.5, pypdf 7.0.0, and python-docx 1.2.0.
-- The consumer project’s `models/` folder had no files in the inspected workspace; Ollama and models are external local prerequisites, not bundled assets.
-- Separate unsigned Free, Professional, and Secure EXEs and NSIS preview Setup packages are now built. No signed production release, SBOM, or independent security assessment exists.
-- `_env_check.py` is a diagnostic probe, not part of application startup; it must not be included in releases.
+The Free Windows executable build is defined by `build_free_exe.ps1` and its
+`free_build_requirements.txt` manifest. The Secure source package exists, but
+its checked-in executable build script currently references
+`secure_launcher.py` and `secure_build_requirements.txt`, which are not present
+in this checkout. The Professional build script similarly references missing
+launcher and requirements files. Do not describe those two executable builds
+as reproducibly buildable from this checkout until their inputs are restored.
 
-## Data-flow distinction
-
-### Consumer edition
-
-User prompt and any selected local-file context → configured Ollama endpoint. Explicit web/weather actions may send their selected query/location to public providers after a permission prompt. Chat history and settings are stored locally without encryption.
-
-### Secure Edition (target)
-
-User prompt → Secure Edition policy gate → fixed loopback Ollama endpoint. Persistent chat/account payloads are encrypted before SQLite writes. There are no provider clients or automatic file/tool context paths. “Offline” means this app will not intentionally send prompts to remote services; it is not an OS-level network isolation guarantee. Enforce host firewall policy separately for high-assurance deployments. The encrypted database still contains opaque account/chat identifiers, timestamps, lockout counters, and audit metadata; it is not a fully encrypted SQLite container.
+No Enterprise app exists. Current preview executables/installers are unsigned;
+the project has no verified production release, SBOM, or independent security
+assessment. See `docs/RELEASE_GUIDE.md` before distributing a build.

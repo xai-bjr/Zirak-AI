@@ -1,40 +1,34 @@
 # Release Guide — Current State
 
-## Current permitted status
+## Current status
 
-Internal engineering evaluation only. Free, Professional, and Secure are
-separate applications/build targets with unsigned preview Setup packages.
-These installers are not commercial releases. Enterprise has no app build.
-Publisher/license agreements, Qt distribution review, and signing/trust
-inputs remain unresolved.
+The Free Edition can be built from source on Windows with
+`build_free_exe.ps1`. The resulting executable is unsigned and for engineering
+evaluation only. The Secure and Professional build scripts reference missing
+launcher/requirements files in this checkout. Enterprise is not implemented.
 
-## Before every internal pilot
+## Before sharing a preview
 
-1. Run `python -m pytest -q` and `python -m compileall -q zirak_ai zirak_ai_free zirak_ai_secure shared_core tests`.
-2. Build each supported edition from its own build script and environment.
-3. Build the three preview installers with `build_installers.ps1`.
-4. Confirm EXE and installer product name/version/icon, file hash, and digital-signature
-   status.
-5. Exercise first launch, install/side-by-side behavior, uninstall/data
-   preservation, and the intended local Ollama/model on a clean Windows
-   account.
-6. Inspect the distribution archive contents; keep models, credentials,
-   personal data, databases, and diagnostic reports out.
-7. Deliver SHA-256 checksums via a separately trusted channel.
-8. State clearly that the build is unsigned and not security-certified.
+1. Run `python -m pytest -q`.
+2. Build Free from a clean Windows checkout using `build_free_exe.ps1`.
+3. Test first launch, local Ollama connection, model selection/download, and
+   chat persistence on a clean Windows user profile.
+4. Confirm the executable is unsigned and communicate that status plainly.
+5. Inspect the distribution file list. Exclude credentials, databases,
+   conversations, model weights, backups, caches, virtual environments, and
+   diagnostic output.
+6. Link the installation and privacy notices and explain local data storage.
 
 ## Production release blockers
 
-- Counsel-approved per-edition agreements and publisher identity.
-- Verified Qt/PySide, NSIS, and third-party notices/redistribution
-  rights.
+- Counsel-reviewed product terms and a verified publisher/contact identity.
+- Verified licensing and notices for dependencies, fonts, models, Ollama, and
+  optional third-party services.
 - Signed binaries and installer, verified signing certificate, secure update
-  process, and provenance.
-- Clean-machine and side-by-side installation/uninstallation tests for every
-  released edition, including preserving user data by default.
-- Secure backup/restore, data-retention controls, independent security review,
-  SBOM, and supported platform/hardware matrix.
-- Enterprise central management, deployment profiles, and customer
-  authorization/testing.
+  process, provenance, and SBOM.
+- Reproducible supported-edition build pipelines and clean-machine tests.
+- Independent security review, data retention and recovery plan, supported
+  platform/hardware matrix, and incident contact.
 
-Do not interpret an internal build as completion of any production gate above.
+Do not interpret a passing test suite or local-first design as proof of
+production readiness or security certification.

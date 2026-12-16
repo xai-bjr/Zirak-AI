@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from shared_core.editions import EditionId, Feature, get_edition
+from shared_core.launch_notice import show_first_launch_welcome
 from shared_core.ollama_models import (
     OllamaModelPullWorker,
     validate_ollama_model_name,
@@ -355,7 +356,11 @@ class FreeWindow(QMainWindow):
             "A basic local assistant using Ollama at 127.0.0.1:11434. "
             "This edition does not include online search or enterprise administration.\n\n"
             "Conversations are stored unencrypted in your Windows user profile. "
-            "Only attach documents you intend to send to your local Ollama service.",
+            "Model downloads use Ollama's configured model registry. Only attach "
+            "documents you intend to send to your Ollama service.\n\n"
+            "Created by a 15-year-old Pakistani boy from Islamabad. Your "
+            "encouragement and feedback help me keep making free projects, "
+            "fixing bugs, and making Zirak AI easier to use.",
         )
 
     def closeEvent(self, event) -> None:  # noqa: N802 - Qt virtual method name.
@@ -390,4 +395,5 @@ def run() -> int:
     app.setApplicationDisplayName("Zirak AI Free")
     window = FreeWindow()
     window.show()
+    show_first_launch_welcome(window)
     return app.exec()

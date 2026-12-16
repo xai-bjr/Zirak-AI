@@ -1,18 +1,21 @@
 # Licensing and Third-Party Review Status
 
-**Not legal advice. No final customer or open-source license has been selected.**
+**Not legal advice. The source repository contains an MIT License; there is no
+separate final customer EULA or commercial edition agreement.**
 
 ## Product-license status
 
-- There is no checked-in Zirak AI `LICENSE`, EULA, commercial subscription
-  agreement, device-count policy, offline activation format, renewal term, or
-  customer support agreement.
+- The checked-in `LICENSE` file contains the MIT License for covered source
+  code. It is not a publisher-reviewed customer EULA or commercial subscription
+  agreement.
+- No device-count policy, offline activation format, renewal term, or customer
+  support agreement has been established.
 - No paid-license enforcement or cryptographic licence-file verification is
   implemented.
-- No licence or EULA should be inferred from the source repository, an EXE
-  metadata field, or the product's edition name.
-- Do not add a default open-source license or claim a commercial perpetual
-  right without the owner's decision and legal review.
+- Do not infer the terms for third-party software, Ollama, models, or services
+  from Zirak AI's source license, an EXE metadata field, or an edition name.
+- Do not claim a commercial perpetual right without the owner's decision and
+  legal review.
 
 Before any external release, the product owner and counsel need to decide:
 

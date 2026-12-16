@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from shared_core.launch_notice import show_first_launch_welcome
 from shared_core.ollama_models import validate_ollama_model_name
 
 from .auth import AuthService, AuthenticationError, Session
@@ -850,6 +851,7 @@ class SecureMainWindow(QMainWindow):
 def run() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Zirak AI Secure")
+    app.setOrganizationName("Zirak AI Secure")
     app.setStyleSheet(
         """
         QWidget {
@@ -990,6 +992,7 @@ def run() -> int:
             return 0
         window = SecureMainWindow(store, auth, login.session)
         window.show()
+        show_first_launch_welcome(window)
         return app.exec()
     except (OSError, sqlite3.Error, CryptoError, SecureStoreError) as error:
         QMessageBox.critical(None, "Secure Edition could not start", str(error))
