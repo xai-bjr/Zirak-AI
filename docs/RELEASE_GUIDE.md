@@ -2,15 +2,17 @@
 
 ## Current status
 
-The Free Edition can be built from source on Windows with
-`build_free_exe.ps1`. The resulting executable is unsigned and for engineering
-evaluation only. The Secure and Professional build scripts reference missing
-launcher/requirements files in this checkout. Enterprise is not implemented.
+The Free preview and Professional source preview are publicly available from
+the repository. There is no signed ready-to-install public app download.
+Professional can be run from source on Windows, but its Windows executable
+build has not been verified from this checkout. Secure's build script
+references missing launcher/requirements files. Enterprise is not implemented.
 
-## Before sharing a preview
+## Before publishing a packaged release
 
 1. Run `python -m pytest -q`.
-2. Build Free from a clean Windows checkout using `build_free_exe.ps1`.
+2. Build Free and Professional from a clean Windows checkout using their build
+   scripts; verify both output files and versions.
 3. Test first launch, local Ollama connection, model selection/download, and
    chat persistence on a clean Windows user profile.
 4. Confirm the executable is unsigned and communicate that status plainly.

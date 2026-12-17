@@ -20,6 +20,7 @@ models/
 .ollama/
 backups/
 /Zirak AI Secure/
+private_version_work/
 OllamaSetup.exe
 _env_check.py
 zirak_env_report.json

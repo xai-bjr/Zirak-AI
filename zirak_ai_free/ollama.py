@@ -26,6 +26,7 @@ def validate_free_endpoint(value: str) -> str:
 
 class FreeOllama(QObject):
     models_loaded = Signal(list)
+    model_details_loaded = Signal(list)
     token_received = Signal(str)
     failed = Signal(str)
     finished = Signal()
@@ -64,14 +65,37 @@ class FreeOllama(QObject):
                 return
             try:
                 payload = json.loads(bytes(reply.readAll()).decode("utf-8"))
-                self.models_loaded.emit(
+                if not isinstance(payload, dict) or not isinstance(
+                    payload.get("models", []), list
+                ):
+                    raise ValueError("Unexpected local Ollama model-list response.")
+                models = [
+                    model
+                    for model in payload.get("models", [])
+                    if isinstance(model, dict) and isinstance(model.get("name"), str)
+                ]
+                self.models_loaded.emit([model["name"] for model in models])
+                self.model_details_loaded.emit(
                     [
-                        model["name"]
-                        for model in payload.get("models", [])
-                        if isinstance(model, dict) and isinstance(model.get("name"), str)
+                        {
+                            "name": model["name"],
+                            "size": model.get("size")
+                            if type(model.get("size")) is int
+                            else None,
+                            "modified_at": model.get("modified_at")
+                            if isinstance(model.get("modified_at"), str)
+                            else "",
+                        }
+                        for model in models
                     ]
                 )
-            except (UnicodeDecodeError, json.JSONDecodeError, AttributeError) as error:
+            except (
+                UnicodeDecodeError,
+                json.JSONDecodeError,
+                AttributeError,
+                TypeError,
+                ValueError,
+            ) as error:
                 self.failed.emit(f"Could not read the local Ollama model list: {error}")
         finally:
             if self._models_refresh_queued:

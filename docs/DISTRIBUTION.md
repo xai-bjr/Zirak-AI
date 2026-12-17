@@ -2,11 +2,12 @@
 
 ## Current status
 
-The Free edition has a Windows executable build script. Its output is
-unsigned engineering-preview software, not a commercial or security-certified
-release. Secure and Professional build scripts refer to launcher/requirements
-files absent from this checkout, so their builds are not reproducible here.
-Enterprise is not implemented. See the [installation guide](INSTALLATION_GUIDE.md).
+Free and Professional have Windows executable build scripts; Professional is
+now available as public source. The Professional Windows executable has not
+been verified. Any outputs are unsigned engineering-preview software, not
+commercial or security-certified releases. Secure's build script still references missing
+launcher/requirements files. Enterprise is not implemented. See the
+[installation guide](INSTALLATION_GUIDE.md).
 
 Do not distribute credentials, API keys, signing keys, databases, chat
 histories, model weights, local logs, or personal data. The root `.gitignore`
@@ -25,6 +26,14 @@ The executable is written to `dist\free\ZirakAI-Free.exe`. It does not bundle
 Ollama or models. Review third-party terms before redistributing any
 dependency, installer, model, or provider integration. Do not instruct users
 to bypass Windows security warnings for unsigned software.
+
+For the Professional source preview, follow the Python launch commands in the
+[installation guide](INSTALLATION_GUIDE.md). To attempt an executable build,
+run `.\build_professional_exe.ps1`; it should write
+`dist\professional\ZirakAI-Professional.exe`, but the build has not yet been
+verified in this Linux workspace. Professional currently provides local
+Ollama chat and bounded document context, not web search, weather,
+spreadsheet-generation, payment, or licensing services.
 
 The NSIS templates and all-editions packaging script are not a complete
 release pipeline in this checkout. A production release still needs signed

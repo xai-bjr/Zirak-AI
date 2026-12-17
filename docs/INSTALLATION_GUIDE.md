@@ -1,10 +1,9 @@
 # Install and Run Zirak AI (Windows Preview)
 
 Zirak AI is an engineering preview. This repository does not currently provide
-a signed public installer. The Free Edition can be built from source on
-Windows; the Secure and Professional executable build scripts refer to inputs
-that are absent from this checkout. See `CURRENT_ARCHITECTURE.md` for those
-limitations.
+a signed public installer. Free and Professional can be launched from source
+on Windows; the Secure executable build script still refers to inputs absent
+from this checkout. See `CURRENT_ARCHITECTURE.md` for limitations.
 
 Windows 10/11 is the only supported build target at this time. There is no
 native Zirak AI package or tested build process for macOS, Linux, Android, or
@@ -49,6 +48,44 @@ The executable is unsigned. Windows or endpoint protection may warn about
 unsigned software. Do not ignore a warning for a binary from an untrusted
 source. Building from the reviewed source is the safer preview option.
 
+## Run the public Professional source preview
+
+Professional adds bounded PDF, DOCX, and XLSX context, an interactive local
+3D primitive viewer, and programming task profiles. On Windows, create its own
+environment and run:
+
+```powershell
+py -3.11 -m venv .venv-professional
+.\.venv-professional\Scripts\python.exe -m pip install -r professional_build_requirements.txt
+.\.venv-professional\Scripts\python.exe -m zirak_ai_professional
+```
+
+The public preview is source-only; the Windows executable has not been
+verified. To attempt a local unsigned executable build:
+
+```powershell
+.\build_professional_exe.ps1
+```
+
+It should write `dist\professional\ZirakAI-Professional.exe`. The current
+Professional preview does not implement web search, weather, spreadsheet
+generation, paid entitlement, or signed release packaging. Prompts and
+selected excerpts go only to local Ollama at `127.0.0.1:11434`; chat history
+is plaintext in `%LOCALAPPDATA%\Zirak AI Professional`. App lock and history
+encryption are not available. Task profiles guide a single local model;
+generated code is not executed by the 3D preview. Do not use this preview for
+sensitive data.
+
+The **Model Management** workspace lists models reported by Ollama, shows
+available size metadata and cautious system-RAM guidance, and supports model
+downloads with progress and cancellation. The app asks the Ollama server for
+its model list, so it also reflects a custom model directory configured for
+that server with `OLLAMA_MODELS` (for example
+`D:\Xai Workspace\LLMs Models`). Configure the variable for the Ollama service
+before starting/restarting Ollama; Zirak AI does not search arbitrary folders
+or change server storage. Keep disk space available for the model download;
+CPU/iGPU inference and long contexts may be slower or need more memory.
+
 ## Data and edition boundaries
 
 - Free stores conversation history as unencrypted local SQLite data in
@@ -59,8 +96,8 @@ source. Building from the reviewed source is the safer preview option.
   cannot run from this checkout because `secure_launcher.py` and
   `secure_build_requirements.txt` are missing. Its source is an engineering
   preview, not a certified secure product.
-- Professional's build script also references missing inputs. Enterprise is
-  not implemented.
+- Enterprise is not implemented. Secure's executable build inputs remain
+  missing.
 
 Uninstalling or deleting the app does not necessarily remove chat data.
 Back up only what you intend to keep. Deleting the edition's data directory

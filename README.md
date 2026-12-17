@@ -1,15 +1,16 @@
 # Zirak AI
 
 Zirak AI is a Windows desktop AI project built around local Ollama models. This
-repository contains a working Free preview app, an early Secure Edition, shared
-model/edition utilities, build assets, and project documentation. It is an
-engineering preview, not a signed or security-certified product.
+repository contains a working Free preview app, a public Professional source
+preview, an early Secure Edition, shared model/edition utilities, build assets,
+and project documentation. It is an engineering preview, not a signed or
+security-certified product.
 
 ## Downloads by device
 
 There is no signed, ready-to-install public app download yet. The GitHub
-source ZIP is source code, not an installer. The only build script currently
-available is for Windows 10/11.
+source ZIP is source code, not an installer. The available build scripts target
+Windows 10/11.
 
 ### Windows 10/11
 
@@ -71,6 +72,33 @@ Free preview on Windows:
 The Free preview executable is unsigned and may trigger Windows security
 warnings. Only run software you have obtained from a source you trust; do not
 bypass security warnings for an unknown binary.
+
+## Professional source preview
+
+The local Professional preview can be started on Windows 10/11 with Python
+3.11 and Ollama:
+
+```powershell
+py -3.11 -m venv .venv-professional
+.\.venv-professional\Scripts\python.exe -m pip install -r professional_build_requirements.txt
+.\.venv-professional\Scripts\python.exe -m zirak_ai_professional
+```
+
+To build its unsigned Windows executable, run
+`.\build_professional_exe.ps1`; output is
+`dist\professional\ZirakAI-Professional.exe`. This local preview adds bounded
+PDF/DOCX/XLSX context, an interactive local 3D primitive preview, and code-task
+profiles for application logic, web UI, Three.js scenes, desktop apps, native
+code, and Java services. A Model Management workspace lists models reported by
+Ollama, shows model-size/RAM guidance, and supports downloads with progress.
+The installed model list follows the Ollama server's configured storage,
+including custom `OLLAMA_MODELS` paths. Profiles guide one local Ollama model;
+they are not separate agents. The 3D panel does not execute generated code or
+alter project files. Web search, weather, spreadsheet generation, signed
+packaging, and paid-entitlement verification are not implemented. Professional
+source is publicly available, but its Windows executable has not been verified.
+Chat history is plaintext, app locking/encryption are unavailable, and
+Professional data is stored separately from Free.
 
 ## Project layout
 

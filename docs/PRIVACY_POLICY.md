@@ -1,6 +1,6 @@
 # Zirak AI Privacy and Data-Flow Notice
 
-**Status:** Engineering-preview disclosure, last reviewed 2026-12-16. This is
+**Status:** Engineering-preview disclosure, last reviewed 2026-12-17. This is
 not legal advice or a jurisdiction-specific privacy policy. Before public
 commercial release, the publisher must verify these data flows, choose a
 retention/contact process, and obtain appropriate legal review.
@@ -19,18 +19,29 @@ retention/contact process, and obtain appropriate legal review.
 - No Zirak-hosted AI endpoint or application telemetry is part of the Free
   source inspected for this notice. This is not a network certification.
 
-### Professional Edition
+### Professional Edition public source preview
 
-The Professional edition has a separate local data directory and optional
-online integrations. Its prompts go to the configured Ollama endpoint; a
-remote endpoint receives those prompts. When the user invokes optional Brave
-Search or Open-Meteo features, the explicit search query or location is sent to
-that provider. Do not assume chat history is sent with those requests. Review
-the current provider permissions and this edition's source before use.
-
-The Professional application source/build inputs are incomplete in this
-checkout, so these details require verification against any separately
-distributed binary.
+- The current source preview uses Ollama only at
+  `http://127.0.0.1:11434`; it does not include a configurable remote endpoint
+  or third-party search/weather client.
+- Prompts and selected document excerpts are sent to that local Ollama service
+  when the user submits a prompt.
+- The Model Management view reads installed model names and reported file
+  sizes from Ollama's local `/api/tags` endpoint. The app reads total system
+  memory locally to offer rough model-fit guidance; it does not transmit this
+  hardware information to Zirak AI.
+- Model downloads use Ollama's configured registry and storage and require
+  internet bandwidth and local disk space. Custom `OLLAMA_MODELS` locations
+  remain controlled by the Ollama server; Zirak AI does not scan or move them.
+- Chat history is stored as plaintext in a separate SQLite database under
+  `%LOCALAPPDATA%\Zirak AI Professional`.
+- App locking, inactivity locking, and chat-history encryption are not
+  implemented in this preview. The UI discloses this limitation.
+- PDF/DOCX/XLSX/TXT/MD/CSV text extraction is bounded to 1.5 MB input files
+  and up to 24,000 extracted characters. The UI previews a portion and asks
+  for confirmation before attaching text.
+- The source and build manifest are present in this checkout. Any separately
+  distributed binary must be checked against its exact source/build.
 
 ### Secure Edition
 

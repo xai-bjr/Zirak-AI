@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Build the Zirak AI Free Windows preview, learn how local Ollama models work, and follow the project created by a young developer from Islamabad.">
+  <meta name="description" content="Explore Zirak AI, a local-first desktop AI project built by a young developer from Islamabad. Read about the Professional workspace preview, 3D tools, and Windows setup.">
   <title>Zirak AI — Your AI. Your Models. Your Workspace.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,6 +144,12 @@
     .announcement p { max-width:730px; color:#a8b8cf; line-height:1.8; }
     .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
     .pill { font-size:10px; color:#b9d7f5; border:1px solid var(--line); padding:8px 11px; border-radius:99px; background:rgba(255,255,255,.035); }
+    .workspace-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:28px; }
+    .workspace-shot { overflow:hidden; margin:0; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,rgba(22,34,55,.8),rgba(11,18,32,.72)); }
+    .workspace-shot img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#0b1020; border-bottom:1px solid var(--line); }
+    .workspace-shot figcaption { display:flex; flex-direction:column; gap:5px; padding:16px 18px; }
+    .workspace-shot figcaption strong { font:600 14px "Space Grotesk",sans-serif; }
+    .workspace-shot figcaption span { color:var(--muted); font-size:12px; line-height:1.6; }
     .big-number { font:700 clamp(58px,8vw,100px) "Space Grotesk"; letter-spacing:-7px; color:rgba(145,190,255,.22); }
     .cta { text-align:center; padding:100px 0 115px; }
     .cta h2 { max-width:780px; margin:14px auto; }
@@ -169,6 +175,7 @@
       .hero{padding:120px 0 55px;min-height:auto} h1{font-size:clamp(43px,12vw,64px)}
       .scene-wrap{min-height:360px} .float-card{font-size:9px;padding:10px}
       .section{padding:76px 0} .grid-3,.model-layout,.editions,.platform-grid{grid-template-columns:1fr}
+      .workspace-gallery{grid-template-columns:1fr}
       .roadmap{grid-template-columns:1fr 1fr;gap:26px 8px}
       .roadmap::before{display:none} .announcement{grid-template-columns:1fr}
       .big-number{display:none} .footer-row{align-items:flex-start;flex-direction:column}
@@ -199,7 +206,7 @@
       <span class="brand-mark">Z</span><span>ZIRAK AI<small>INTELLIGENCE, YOUR WAY</small></span>
     </a>
     <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-      <a href="#vision">Vision</a><a href="#models">Models</a><a href="#downloads">Downloads</a><a href="#about">About</a>
+      <a href="#vision">Vision</a><a href="#models">Models</a><a href="#downloads">Downloads</a><a href="#update">Professional</a><a href="#about">About</a>
     </nav>
     <div class="nav-actions">
       <a class="btn" href="https://github.com/xai-bjr" target="_blank" rel="noopener">GitHub ↗</a>
@@ -285,7 +292,7 @@
       <div class="section-head reveal">
         <div class="kicker">Download by device</div>
         <h2>Choose your device first.</h2>
-        <p>There is not yet a signed, ready-to-install public app download. Today, Zirak AI Free can be built from source on Windows. The other platforms are not packaged or supported yet—please don't download a Windows EXE for them.</p>
+        <p>There is not yet a signed, ready-to-install public app download. Free and Professional source previews are public; Free has a Windows build script, while Professional is currently run from Python source. The Professional Windows executable has not been verified. Other platforms are not packaged or supported.</p>
       </div>
       <div class="platform-grid">
         <article class="platform-card reveal">
@@ -298,6 +305,13 @@
           <pre><code>.\build_free_exe.ps1</code></pre>
           <p>When the build finishes, open <code>dist\free\ZirakAI-Free.exe</code>. In the app, choose <strong>Download model</strong>, enter a compatible Ollama model tag, and let Ollama download it. Ollama/model downloads require internet access.</p>
           <p class="not-available">The build output is unsigned. Only build/run code from a source you trust; review the privacy notice first.</p>
+          <h3>Professional · public source preview</h3>
+          <p>To try the Professional workspace on Windows, install Python 3.11, extract the source ZIP, then run these PowerShell commands from its folder:</p>
+          <pre><code>py -3.11 -m venv .venv-professional
+.\.venv-professional\Scripts\python.exe -m pip install -r professional_build_requirements.txt
+.\.venv-professional\Scripts\python.exe -m zirak_ai_professional</code></pre>
+          <p>Ollama must be installed and running locally for chat and model management. The Professional EXE build is not yet verified; this is a source preview, not a signed installer.</p>
+          <p class="not-available">Professional chat history is stored as plaintext. App locking and encryption are not available in this preview.</p>
         </article>
         <article class="platform-card reveal">
           <h3>macOS · not available yet</h3>
@@ -347,11 +361,11 @@
       <div class="section-head reveal">
         <div class="kicker">Product family · Planned editions</div>
         <h2>Different needs.<br><span class="gradient-text">A clear edition for each.</span></h2>
-        <p>The product family is being planned as separate editions with distinct capabilities, installers, licences, and deployment expectations. Availability will be announced only when each edition is ready.</p>
+        <p>The editions have different capabilities and deployment expectations. Professional is currently available as a public source preview; packaged, paid, and production editions will be announced only when their release requirements are met.</p>
       </div>
       <div class="editions">
         <article class="glass-card edition reveal"><span class="tag">01 · Free</span><h3>Zirak AI Free</h3><p>Personal local AI chat, basic text/CSV context, and Ollama model downloads.</p><em>Engineering preview · Build from source</em></article>
-        <article class="glass-card edition reveal"><span class="tag">02 · Professional</span><h3>Zirak AI Professional</h3><p>Planned expanded productivity, document tools, and optional connected features.</p><em>Not buildable from this checkout</em></article>
+        <article class="glass-card edition reveal"><span class="tag">02 · Professional</span><h3>Zirak AI Professional</h3><p>Public Windows source preview with a three-column desktop workspace, searchable chat history, local 3D scene viewer, bounded document context, and coding task profiles for several languages.</p><em>Run from source · Windows EXE not verified · Plaintext history · No app lock</em></article>
         <article class="glass-card edition reveal"><span class="tag">03 · Secure</span><h3>Zirak AI Secure</h3><p>Separate early preview with local accounts, encrypted payloads, and loopback-only Ollama access.</p><em>Source preview · Not security-certified</em></article>
         <article class="glass-card edition reveal"><span class="tag">04 · Enterprise</span><h3>Zirak AI Enterprise</h3><p>Customer-specific administration, configuration, deployment, and support.</p><em>Planned · Custom engagement</em></article>
       </div>
@@ -378,13 +392,15 @@
     <div class="wrap">
       <div class="announcement reveal">
         <div>
-          <div class="kicker">A little about the creator</div>
-          <h2>Built with ambition, shared with care.</h2>
-          <p>I'm a 15-year-old Pakistani boy from Islamabad with a big ambition to keep working on projects like Zirak AI. I'm learning as I build, and I want to make useful things that people can use for free.</p>
-          <p>Your encouragement, constructive feedback, and support motivate me to keep improving the app, fixing bugs, and making it easier to use—so I can create more free projects for everyone. Thank you for supporting the journey.</p>
+          <div class="kicker">Meet the creator</div>
+          <h2>A young builder focused on useful, open-minded ideas.</h2>
+          <p>I'm a 15-year-old Pakistani developer from Islamabad and the creator of Zirak AI. I enjoy learning by building practical software, exploring how AI can support creative and technical work, and turning new ideas into projects people can try.</p>
+          <p>Zirak AI is a work in progress. I'm committed to learning from feedback, fixing bugs, improving usability, and making useful tools accessible. Encouragement from the community helps me keep developing this project and create more free software.</p>
+          <p>Want to share feedback, ask about the project, or encourage the work? You can <a href="mailto:bjr.xai@gmail.com">email me at <strong>bjr.xai@gmail.com</strong></a>.</p>
           <div class="hero-cta">
             <a class="btn primary" href="https://github.com/xai-bjr" target="_blank" rel="noopener">Visit my GitHub ↗</a>
             <a class="btn" href="https://github.com/xai-bjr/Zirak-AI/issues" target="_blank" rel="noopener">Share feedback ↗</a>
+            <a class="btn" href="mailto:bjr.xai@gmail.com">Email me ↗</a>
           </div>
         </div>
         <div class="big-number">BUILD<br>· LEARN<br>· SHARE</div>
@@ -396,13 +412,37 @@
     <div class="wrap">
       <div class="announcement reveal">
         <div>
-          <div class="kicker">Development update · 16 December 2026</div>
-          <h2>The Free preview is taking shape.</h2>
-          <p>Zirak AI Free now connects to <strong>Ollama</strong> for local chat, model selection, and model downloads. The bigger goal is to keep improving the experience so people can choose compatible models that fit their hardware and tasks.</p>
-          <p>I'll be sharing progress openly — what is implemented, what is being tested, and what is still on the roadmap. Feedback from developers and early users will help shape the next steps.</p>
-          <div class="pill-row"><span class="pill">Ollama integration</span><span class="pill">Multi-model direction</span><span class="pill">Local AI</span><span class="pill">Building in public</span></div>
+          <div class="kicker">Development update · 17 December 2026</div>
+          <h2>Professional is now available as a public source preview.</h2>
+          <p>The Professional workspace now has three columns: searchable recent conversations and workspace navigation, a focused chat canvas, and a conversation inspector with quick actions and appearance controls. Documents, Models, and the interactive 3D Studio remain one click away.</p>
+          <p>Install Python 3.11 and Ollama, then use the Windows source commands in Downloads to try it. Coding profiles guide one local model; they are not separate agents. Documents are previewed before their text is sent to local Ollama. Generated code is not executed by the 3D preview.</p>
+          <p>This is an unsigned engineering source preview, not a verified Windows EXE or paid release. Chat history is plaintext, and app locking/encryption are not implemented. Do not use it for sensitive information.</p>
+          <div class="pill-row"><span class="pill">Public source preview</span><span class="pill">Local Ollama</span><span class="pill">Chat · Documents · Models</span><span class="pill">Interactive 3D Studio</span><span class="pill">No verified EXE yet</span></div>
         </div>
         <div class="big-number">01<br>→∞</div>
+      </div>
+      <div class="workspace-gallery" aria-label="Professional workspace screenshots">
+        <figure class="workspace-shot">
+          <img src="assets/professional-chat.png" alt="Zirak AI Professional chat workspace with conversation history, prompt cards, model controls, and privacy inspector" loading="lazy">
+          <figcaption><strong>Chat workspace</strong><span>Three-column layout, prompt starters, searchable history, and local-data disclosure.</span></figcaption>
+        </figure>
+        <figure class="workspace-shot">
+          <img src="assets/professional-documents.png" alt="Zirak AI Professional document workflow with supported formats, extraction limits, and local Ollama privacy notice" loading="lazy">
+          <figcaption><strong>Document workflows</strong><span>Supported formats, bounded extraction, and a clear notice before text is sent.</span></figcaption>
+        </figure>
+        <figure class="workspace-shot">
+          <img src="assets/professional-models.png" alt="Zirak AI Professional model management screen showing hardware guidance, model inventory, and download controls" loading="lazy">
+          <figcaption><strong>Model management</strong><span>Installed-model inventory, cautious hardware guidance, and Ollama download controls.</span></figcaption>
+        </figure>
+        <figure class="workspace-shot">
+          <img src="assets/professional-3d-studio.png" alt="Zirak AI Professional 3D Studio showing an interactive wireframe cube and local preview controls" loading="lazy">
+          <figcaption><strong>3D Studio</strong><span>Locally rendered primitive preview with orbit, zoom, and reset controls.</span></figcaption>
+        </figure>
+      </div>
+      <p class="note">These interface screenshots were captured with Ollama stopped, so the model selector is empty and the connection indicator is offline. Start Ollama on your computer to load models; hardware guidance and available model tags vary by device and server configuration.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="https://github.com/xai-bjr/Zirak-AI/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download public source ZIP ↗</a>
+        <a class="btn" href="https://github.com/xai-bjr/Zirak-AI/blob/main/docs/INSTALLATION_GUIDE.md" target="_blank" rel="noopener">Read Professional setup ↗</a>
       </div>
     </div>
   </section>
@@ -424,7 +464,7 @@
   <div class="wrap">
     <div class="footer-row">
       <a class="brand" href="#home"><span class="brand-mark">Z</span><span>ZIRAK AI<small>INTELLIGENCE, YOUR WAY</small></span></a>
-      <div class="footer-links"><a href="#downloads">Downloads</a><a href="#install">Install</a><a href="#about">About</a><a href="https://github.com/xai-bjr/Zirak-AI/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/xai-bjr/Zirak-AI/blob/main/docs/TERMS_OF_USE.md" target="_blank" rel="noopener">Terms & disclaimer</a><a href="https://github.com/xai-bjr" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="footer-links"><a href="#downloads">Downloads</a><a href="#install">Install</a><a href="#about">About</a><a href="mailto:bjr.xai@gmail.com">Email</a><a href="https://github.com/xai-bjr/Zirak-AI/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/xai-bjr/Zirak-AI/blob/main/docs/TERMS_OF_USE.md" target="_blank" rel="noopener">Terms & disclaimer</a><a href="https://github.com/xai-bjr" target="_blank" rel="noopener">GitHub ↗</a></div>
       <span>© 2026 Zirak AI · Development preview</span>
     </div>
     <p class="disclaimer">Disclaimer: Zirak AI is an unsigned engineering preview, not a certified or production-ready product. AI outputs may be inaccurate and are not professional advice; check important results. Do not use an unassessed build for sensitive, regulated, or safety-critical work. Free chat history is unencrypted. Ollama and third-party models/services are separate and have their own terms. Features and availability may change.</p>

@@ -7,7 +7,7 @@ to source in this repository, not a commercial availability promise.
 |---|---|---|
 | Free | Yes | Windows PySide6 chat app, local Ollama, model download, basic text/CSV context, local plaintext history. EXE build script exists; output is unsigned. |
 | Secure | Yes | Separate early app with local accounts, roles, encrypted payloads, and fixed loopback Ollama policy. Its EXE build inputs are missing from this checkout. |
-| Professional | Incomplete | Build script references launcher and requirements files that are not present. |
+| Professional | Local preview source | Shares Free chat/history, adds bounded document context, an interactive local 3D primitive viewer, programming task profiles, and a model manager with Ollama-reported sizes and approximate hardware guidance. Profiles guide one local model; generated code is not executed. Source and build requirements exist, but a Windows build has not yet been verified. Search, weather, spreadsheet generation, payment entitlements, and release signing are not implemented. |
 | Enterprise | No | No application or central administration system. |
 
 ## Security and privacy boundaries

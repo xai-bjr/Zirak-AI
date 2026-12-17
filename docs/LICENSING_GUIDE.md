@@ -44,9 +44,9 @@ Before any external release, the product owner and counsel need to decide:
 - **Ollama and model weights:** neither is bundled. Review product and
   specific model license/redistribution terms before bundling, naming, or
   marketing compatibility.
-- **Brave Search and Open-Meteo:** the Professional edition has optional
-  integrations. Review provider terms, API requirements, branding, attribution,
-  rate limits, and commercial use.
+- **Professional preview:** the current source uses local Ollama and has no
+  Brave Search or Open-Meteo integration. Reassess third-party provider
+  terms if online integrations are added in a later build.
 - **Fonts, icons, and other assets:** record provenance and license before
   including any third-party resources.
 

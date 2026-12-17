@@ -1,6 +1,6 @@
 # Zirak AI Feature Inventory
 
-**Review date:** 2026-12-16. This records the source available in this checkout,
+**Review date:** 2026-12-17. This records the source available in this checkout,
 not a release promise.
 
 ## Free Edition (`zirak_ai_free/`)
@@ -30,8 +30,16 @@ not a release promise.
 
 ## Other editions and release readiness
 
-- **Professional:** build inputs referenced by its script are absent from this
-  checkout; do not treat it as available to build or install here.
+- **Professional:** public source preview with searchable recent conversations,
+  a three-column workspace, appearance controls, bounded PDF/DOCX/XLSX context
+  extraction, a mouse-orbit 3D primitive viewer, and task profiles for multiple
+  programming workflows. Model Management displays Ollama-reported installed
+  model sizes, approximate local RAM guidance, and download progress. Custom
+  model directories are resolved by Ollama through `OLLAMA_MODELS`. Profiles
+  guide a single Ollama model; generated code is not executed. Chat history is
+  plaintext and app lock/encryption are unavailable. Web search, weather,
+  spreadsheet generation, and payment entitlements are not implemented. The
+  Windows executable has not been verified.
 - **Enterprise:** no application is implemented.
 - **Distribution:** the Free EXE build is unsigned. No signed production
   release, SBOM, or independent security assessment is established here.

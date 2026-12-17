@@ -18,7 +18,7 @@ from zirak_ai.storage import ChatStore
 def test_registry_has_distinct_fixed_validated_editions():
     policies = supported_editions()
     assert {policy.edition for policy in policies} == set(EditionId)
-    assert get_edition("professional").allows(Feature.ONLINE_SEARCH)
+    assert not get_edition("professional").allows(Feature.ONLINE_SEARCH)
     assert not get_edition("free").allows(Feature.ONLINE_SEARCH)
     assert get_edition("secure").allows(Feature.STRICT_OFFLINE)
     assert not get_edition("secure").allows(Feature.ONLINE_SEARCH)
@@ -45,10 +45,9 @@ def test_online_service_registry_enforces_edition_policy(tmp_path):
         store=ServiceStore(tmp_path / "professional-services.sqlite3"),
         edition=EditionId.PROFESSIONAL,
     )
-    assert {tool["name"] for tool in professional.registry.describe()} == {
-        "web_search",
-        "weather_forecast",
-    }
+    assert professional.registry.describe() == []
+    with pytest.raises(FeatureUnavailableError):
+        professional.execute("web_search", {"query": "private text"})
 
     secure = LiveServiceHub(
         store=ServiceStore(tmp_path / "secure-services.sqlite3"),

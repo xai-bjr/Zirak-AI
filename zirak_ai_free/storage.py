@@ -59,11 +59,36 @@ class FreeChatStore:
                 (chat_id, title[:120], updated_at, serialized),
             )
 
-    def list_chats(self) -> list[tuple[str, str]]:
+    def list_chats(self, title_filter: str = "") -> list[tuple[str, str]]:
         with self._connect() as connection:
-            return connection.execute(
+            chats = connection.execute(
                 "SELECT id, title FROM chats ORDER BY updated_at DESC LIMIT 200"
             ).fetchall()
+        if not title_filter.strip():
+            return chats
+        query = title_filter.strip().casefold()
+        return [(chat_id, title) for chat_id, title in chats if query in title.casefold()]
+
+    def rename_chat(self, chat_id: str, title: str) -> None:
+        title = title.strip()
+        if not title or len(title) > 120:
+            raise ValueError("Conversation titles must contain 1 to 120 characters.")
+        with self._connect() as connection:
+            result = connection.execute(
+                "UPDATE chats SET title = ? WHERE id = ?", (title, chat_id)
+            )
+        if result.rowcount == 0:
+            raise LookupError("Conversation was not found.")
+
+    def delete_chat(self, chat_id: str) -> bool:
+        with self._connect() as connection:
+            result = connection.execute("DELETE FROM chats WHERE id = ?", (chat_id,))
+        return result.rowcount > 0
+
+    def clear_history(self) -> int:
+        with self._connect() as connection:
+            result = connection.execute("DELETE FROM chats")
+        return result.rowcount
 
     def load(self, chat_id: str) -> dict[str, object] | None:
         with self._connect() as connection:

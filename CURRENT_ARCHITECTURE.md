@@ -1,6 +1,6 @@
 # Current Architecture and Repository Layout
 
-**Review date:** 2026-12-16
+**Review date:** 2026-12-17
 
 ## Repository map
 
@@ -8,6 +8,7 @@
 |---|---|
 | `index.html` | Static project website, installation overview, creator story, and disclosures. |
 | `zirak_ai_free/` | Free desktop UI, local Ollama client, and plaintext SQLite chat history. |
+| `zirak_ai_professional/` | Professional workspace, interactive 3D preview, code-task profiles, and bounded document extraction. |
 | `zirak_ai_secure/` | Separate early Secure UI, local authentication, encryption, network policy, and storage. |
 | `shared_core/` | Edition registry, Ollama model utilities, shared storage helpers, and first-launch creator notice. |
 | `tests/` | Unit and behavior tests for edition policies, storage, Ollama helpers, and Secure services. |
@@ -29,6 +30,28 @@ and stores conversation history as plaintext SQLite under
 `%LOCALAPPDATA%\Zirak AI Free`. A selected document excerpt and each prompt
 are sent to the configured Ollama service; the default service is local.
 
+## Professional public source preview
+
+`professional_launcher.py` and `zirak_ai_professional/` provide a distinct
+Professional window, model policy, and data directory at
+`%LOCALAPPDATA%\Zirak AI Professional`. It reuses the local Ollama chat and
+conversation UI, with TXT/MD/CSV/PDF/DOCX/XLSX text extraction bounded to
+1.5 MB input files and 24,000 context characters. The workspace includes a
+local interactive 3D primitive viewer and task profiles that guide a single
+Ollama model toward application logic, web UI, Three.js, desktop, native, or
+Java-service code. The Model Management view reads installed model names and
+sizes from the Ollama API, presents approximate memory guidance, and uses the
+existing asynchronous pull worker for downloads. Custom model locations are
+handled by Ollama's `OLLAMA_MODELS` setting, not by direct filesystem scans.
+Streaming output appends tokens incrementally to avoid re-rendering the full
+transcript on every token. It does not execute generated code. Professional
+now has a three-column workspace with searchable recent conversations, quick
+actions, appearance controls, and a privacy inspector. It does not yet
+implement web search, weather, spreadsheet generation, app locking, history
+encryption, or payment entitlements. Its source is public; the Windows build
+uses `professional_build_requirements.txt` and `build_professional_exe.ps1`,
+but that Windows executable has not been verified from this Linux checkout.
+
 ## Secure Edition
 
 `zirak_ai_secure/` is deliberately separate from Free. It has a fixed
@@ -43,9 +66,8 @@ The Free Windows executable build is defined by `build_free_exe.ps1` and its
 `free_build_requirements.txt` manifest. The Secure source package exists, but
 its checked-in executable build script currently references
 `secure_launcher.py` and `secure_build_requirements.txt`, which are not present
-in this checkout. The Professional build script similarly references missing
-launcher and requirements files. Do not describe those two executable builds
-as reproducibly buildable from this checkout until their inputs are restored.
+in this checkout. Professional now has source and requirements, but has not
+been built on Windows from this checkout.
 
 No Enterprise app exists. Current preview executables/installers are unsigned;
 the project has no verified production release, SBOM, or independent security
