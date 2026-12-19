@@ -121,9 +121,10 @@ model weights are separate downloads with their own terms.
 
 ## Project and creator
 
-Zirak AI is being built by a 15-year-old Pakistani boy from Islamabad who wants
-to create more free projects, fix bugs, and make the app easier to use.
-Encouragement, constructive feedback, and support help keep that work moving.
+Zirak AI is an independent software project focused on making local AI workflows
+more accessible and practical. The project welcomes constructive feedback,
+careful testing, and contributions that improve reliability, usability, and
+documentation.
 
 ## More information
 
